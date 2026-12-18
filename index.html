@@ -322,5 +322,28 @@ section {
     margin-top: 10px;
 }
 </style>
+<section id="contact">
+  <h2>Contact AN Digital Studio</h2>
+  <form onsubmit="sendWhatsApp(event)">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="mobile" placeholder="Mobile Number" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+
+<script>
+function sendWhatsApp(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const mobile = document.getElementById("mobile").value;
+  const message = document.getElementById("message").value;
+
+  const text = `Name: ${name}\nMobile: ${mobile}\nMessage: ${message}`;
+
+  window.open("https://wa.me/91+9421209577?text=" + encodeURIComponent(text), "_blank");
+}
+</script>
 </body>
 </html>
