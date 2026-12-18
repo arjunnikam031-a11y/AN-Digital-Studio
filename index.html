@@ -1,554 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AN Digital Studio | Professional Website Design</title>
+<meta name="description" content="AN Digital Studio creates modern and responsive websites for businesses and individuals.">
 
-    <title>AN Digital Studio | Professional Website Design</title>
-
-    <meta name="description" content="AN Digital Studio creates modern and responsive websites for businesses and individuals.">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #071426;
-            color: white;
-            line-height: 1.6;
-        }
-
-        header {
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: #071426;
-            border-bottom: 1px solid #e5bd65;
-        }
-
-        header h2 {
-            color: #e5bd65;
-        }
-
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #e5bd65;
-        }
-
-        .hero {
-            min-height: 500px;
-            padding: 100px 20px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(
-                135deg,
-                #071426,
-                #163657,
-                #071426
-            );
-            border-bottom: 1px solid #e5bd65;
-        }
-
-        .hero h1 {
-            font-size: 52px;
-            margin-bottom: 15px;
-        }
-
-        .hero span {
-            color: #e5bd65;
-        }
-
-        .hero p {
-            color: #cccccc;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #e5bd65;
-            color: #071426;
-            padding: 13px 28px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        section {
-            padding: 75px 8%;
-            text-align: center;
-            scroll-margin-top: 85px;
-            animation: fadeIn 0.8s ease;
-        }
-
-        .section-title {
-            color: #e5bd65;
-            font-size: 32px;
-            margin-bottom: 25px;
-        }
-
-        .about-text {
-            max-width: 750px;
-            margin: auto;
-            color: #cccccc;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 22px;
-            margin-top: 35px;
-        }
-
-        .card {
-            background: #10243d;
-            border: 1px solid #263d59;
-            border-radius: 12px;
-            padding: 30px;
-            width: 270px;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: #e5bd65;
-            box-shadow: 0 8px 25px rgba(229,189,101,0.2);
-        }
-
-        .card h3 {
-            color: #e5bd65;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #cccccc;
-        }
-
-        #contact {
-            background: #0b1c31;
-        }
-
-        .contact-form {
-            max-width: 550px;
-            margin: 25px auto 0;
-            padding: 30px;
-            background: #10243d;
-            border: 1px solid #e5bd65;
-            border-radius: 12px;
-        }
-
-        .contact-form input,
-        .contact-form textarea,
-        .contact-form select {
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 15px;
-            background: #071426;
-            color: white;
-            border: 1px solid #52647a;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        .contact-form textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            width: 100%;
-            padding: 14px;
-            background: #e5bd65;
-            color: #071426;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .contact-form button:hover {
-            background: #f2d38c;
-        }
-
-        footer {
-            padding: 25px;
-            text-align: center;
-            color: #cccccc;
-            border-top: 1px solid #263d59;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 600px) {
-
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 12px;
-            }
-
-            nav a {
-                font-size: 14px;
-            }
-
-            .hero {
-                min-height: 400px;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .section-title {
-                font-size: 27px;
-            }
-
-            .cards {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .card {
-                width: 100%;
-                max-width: 330px;
-            }
-
-            .contact-form {
-                padding: 20px;
-            }
-        }
-    </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#071426;color:#fff;line-height:1.6}
+header{background:#0b1d34;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{color:#e5bd65;font-size:25px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:#e5bd65}
+section{padding:75px 8%;text-align:center}
+h2{color:#e5bd65;font-size:32px;margin-bottom:20px}
+.hero{min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#071426,#17385b)}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero h1 span{color:#e5bd65}
+.hero p{max-width:650px;color:#ccc;margin-bottom:25px}
+.btn{display:inline-block;background:#e5bd65;color:#071426;padding:12px 25px;border-radius:5px;text-decoration:none;font-weight:bold}
+.btn:hover{background:#fff}
+.about p{max-width:750px;margin:auto;color:#ccc}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px}
+.card{background:#102743;padding:28px 20px;border:1px solid #294461;border-radius:10px;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:#e5bd65}
+.card h3{color:#e5bd65;margin-bottom:12px}
+.card p{color:#ccc;font-size:14px}
+.contact form{max-width:550px;margin:25px auto;display:grid;gap:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #294461;border-radius:5px;background:#102743;color:white;font-size:15px}
+textarea{height:120px;resize:vertical}
+button{border:0;cursor:pointer;font-size:16px}
+footer{background:#0b1d34;padding:22px;text-align:center;color:#ccc}
+footer span{color:#e5bd65}
+@media(max-width:650px){
+header{flex-direction:column;gap:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+nav a{margin:0;font-size:13px}
+.hero h1{font-size:34px}
+section{padding:55px 6%}
+}
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-
-        <h2>AN Digital Studio</h2>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#why-us">Why Us</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </header>
-
-    <!-- HOME -->
-    <section class="hero" id="home">
-
-        <h1>
-            We Build <span>Digital Websites</span>
-        </h1>
-
-        <p>Creative Website Design For Your Business</p>
-
-        <a href="#services" class="btn">
-            Explore Services
-        </a>
-
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-
-        <h2 class="section-title">
-            About AN Digital Studio
-        </h2>
-
-        <p class="about-text">
-            AN Digital Studio creates modern, responsive and
-            professional websites for individuals, startups
-            and businesses.
-
-            Our goal is to help brands build a strong online
-            presence with creative website solutions.
-        </p>
-
-    </section>
-
-    <!-- SERVICES -->
-    <section id="services">
-
-        <h2 class="section-title">Our Services</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Website Design</h3>
-                <p>Modern and attractive website layouts.</p>
-            </div>
-
-            <div class="card">
-                <h3>Portfolio Website</h3>
-                <p>Professional personal portfolio websites.</p>
-            </div>
-
-            <div class="card">
-                <h3>Business Website</h3>
-                <p>Websites for businesses and startups.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- PORTFOLIO -->
-    <section id="portfolio">
-
-        <h2 class="section-title">Our Projects</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Restaurant Website</h3>
-                <p>Demo concept for restaurant website design.</p>
-            </div>
-
-            <div class="card">
-                <h3>Business Website</h3>
-                <p>Demo concept for business website design.</p>
-            </div>
-
-            <div class="card">
-                <h3>Personal Portfolio</h3>
-                <p>Demo concept for personal portfolio design.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- WHY CHOOSE US -->
-    <section id="why-us">
-
-        <h2 class="section-title">
-            Why Choose AN Digital Studio?
-        </h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Modern Design</h3>
-                <p>Clean and attractive website layouts.</p>
-            </div>
-
-            <div class="card">
-                <h3>Mobile Friendly</h3>
-                <p>Responsive mobile and desktop designs.</p>
-            </div>
-
-            <div class="card">
-                <h3>Creative Ideas</h3>
-                <p>Creative solutions for your online presence.</p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-
-        <h2 class="section-title">
-            Contact AN Digital Studio
-        </h2>
-
-        <p>Have a project in mind? Send us a message.</p>
-
-        <form
-            class="contact-form"
-            onsubmit="sendWhatsApp(event)"
-        >
-
-            <input
-                type="text"
-                id="name"
-                placeholder="Your Name"
-                required
-            >
-
-            <input
-                type="tel"
-                id="mobile"
-                placeholder="Your Mobile Number"
-                required
-            >
-
-            <select id="websiteType" required>
-
-                <option value="">Select Website Type</option>
-                <option>Business Website</option>
-                <option>Portfolio Website</option>
-                <option>Restaurant Website</option>
-                <option>Other</option>
-
-            </select>
-
-            <textarea
-                id="message"
-                placeholder="Your Message"
-                required
-            ></textarea>
-
-            <button type="submit">
-                Send on WhatsApp
-            </button>
-
-        </form>
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-
-        <p>
-            © 2026 AN Digital Studio.
-            All Rights Reserved.
-        </p>
-
-    </footer>
-
-    <!-- WHATSAPP SCRIPT -->
-    <script>
-
-        function sendWhatsApp(event) {
-
-            event.preventDefault();
-
-            const name =
-                document.getElementById("name").value;
-
-            const mobile =
-                document.getElementById("mobile").value;
-
-            const type =
-                document.getElementById("websiteType").value;
-
-            const message =
-                document.getElementById("message").value;
-
-            const text =
-                "New Website Inquiry\n" +
-                "Name: " + name + "\n" +
-                "Mobile: " + mobile + "\n" +
-                "Website Type: " + type + "\n" +
-                "Message: " + message;
-
-            // Add a parent-approved business WhatsApp number.
-            const businessNumber = "91XXXXXXXXXX";
-
-            window.open(
-                "https://wa.me/" +
-                businessNumber +
-                "?text=" +
-                encodeURIComponent(text),
-                "_blank"
-            );
-
-        }
-
-    </script>
-
-</body>
-</html>
+<header>
+<div class="logo">AN Digital Studio</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#why-us">Why Us</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>We Build <span>Digital Websites</span></h1>
+<p>We create modern, professional and mobile-friendly websites to grow your business online.</p>
+<a href="#contact" class="btn">Get Your Website</a>
+</section>
+
+<section class="about" id="about">
+<h2>About Us</h2>
+<p>AN Digital Studio is a creative website design studio. We help businesses and individuals build their online presence with attractive, responsive and professional websites.</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="cards">
+<div class="card">
+<h3>Website Design</h3>
+<p>Modern and attractive website designs for your needs.</p>
+</div>
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>Professional personal portfolio websites to showcase your skills.</p>
+</div>
+<div class="card">
+<h3>Business Website</h3>
+<p>Build an online identity for your business and services.</p>
+</div>
+<div class="card">
+<h3>Responsive Website</h3>
+<p>Websites that work smoothly on mobile, tablet and desktop.</p>
+</div>
+</div>
+</section>
+
+<section id="portfolio">
+<h2>Our Portfolio</h2>
+<div class="cards">
+<div class="card">
+<h3>Restaurant Website</h3>
+<p>A sample website design for restaurants and cafes.</p>
+</div>
+<div class="card">
+<h3>Business Website</h3>
+<p>A professional website concept for businesses.</p>
+</div>
+<div class="card">
+<h3>Personal Portfolio</h3>
+<p>A sample portfolio design for students and professionals.</p>
+</div>
+</div>
+</section>
+
+<section id="why-us">
+<h2>Why Choose Us?</h2>
+<div class="cards">
+<div class="card">
+<h3>Modern Design</h3>
+<p>Clean and attractive website layouts.</p>
+</div>
+<div class="card">
+<h3>Mobile Friendly</h3>
+<p>Responsive design for every screen size.</p>
+</div>
+<div class="card">
+<h3>Creative Ideas</h3>
+<p>Creative solutions for your online presence.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+<p>Tell us about your website requirements.</p>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
 <input type="tel" id="mobile" placeholder="Your Mobile Number" required>
-
-        <select id="websiteType" required>
-            <option value="">Select Website Type</option>
-            <option>Business Website</option>
-            <option>Portfolio Website</option>
-            <option>Restaurant Website</option>
-            <option>Other</option>
-        </select>
-
-        <textarea id="message" placeholder="Your Message" required></textarea>
-
-        <button type="submit">Send on WhatsApp</button>
-    </form>
+<select id="type" required>
+<option value="">Select Website Type</option>
+<option>Business Website</option>
+<option>Portfolio Website</option>
+<option>Restaurant Website</option>
+<option>Other</option>
+</select>
+<textarea id="message" placeholder="Tell us about your project..." required></textarea>
+<button type="submit" class="btn">Send on WhatsApp</button>
+</form>
 </section>
 
 <footer>
-    <p>© 2026 AN Digital Studio. All Rights Reserved.</p>
+<p>© 2026 <span>AN Digital Studio</span>. All Rights Reserved.</p>
+<p>Designed with creativity and passion.</p>
 </footer>
 
 <script>
-function sendWhatsApp(event) {
-    event.preventDefault();
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const mobile = document.getElementById("mobile").value;
-    const type = document.getElementById("websiteType").value;
-    const message = document.getElementById("message").value;
+const businessNumber="91XXXXXXXXXX";
 
-    const text =
-        "New Website Inquiry\n" +
-        "Name: " + name + "\n" +
-        "Mobile: " + mobile + "\n" +
-        "Website Type: " + type + "\n" +
-        "Message: " + message;
+const name=document.getElementById("name").value;
+const mobile=document.getElementById("mobile").value;
+const type=document.getElementById("type").value;
+const message=document.getElementById("message").value;
 
-    // Replace with a parent-approved business WhatsApp number.
-    const businessNumber = "91XXXXXXXXXX";
+const text="New Website Enquiry%0A"+
+"Name: "+encodeURIComponent(name)+"%0A"+
+"Mobile: "+encodeURIComponent(mobile)+"%0A"+
+"Website Type: "+encodeURIComponent(type)+"%0A"+
+"Message: "+encodeURIComponent(message);
 
-    window.open(
-        "https://wa.me/" + businessNumber +
-        "?text=" + encodeURIComponent(text),
-        "_blank"
-    );
-}
+window.open("https://wa.me/"+businessNumber+"?text="+text,"_blank");
+});
 </script>
 
 </body>
