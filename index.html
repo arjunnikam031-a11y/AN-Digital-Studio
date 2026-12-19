@@ -7,38 +7,49 @@
 <meta name="description" content="AN Digital Studio creates modern and responsive websites for businesses and individuals.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#071426;color:#fff;line-height:1.6}
-header{background:#0b1d34;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{color:#e5bd65;font-size:25px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-nav a:hover{color:#e5bd65}
-section{padding:75px 8%;text-align:center}
-h2{color:#e5bd65;font-size:32px;margin-bottom:20px}
-.hero{min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#071426,#17385b)}
+:root{
+--bg:#061a2b;
+--bg-dark:#0a2338;
+--card:#0f2f4d;
+--border:#1d4a6e;
+--gold:#f2b84b;
+--text:#c9d6e2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;line-height:1.6}
+header{background:var(--bg-dark);padding:18px 8%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+.logo{color:var(--gold);font-size:25px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px;transition:.3s}
+nav a:hover{color:var(--gold)}
+section{padding:75px 8%;text-align:center;scroll-margin-top:80px}
+h2{color:var(--gold);font-size:32px;margin-bottom:20px}
+.hero{min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#061a2b,#124466)}
 .hero h1{font-size:48px;margin-bottom:15px}
-.hero h1 span{color:#e5bd65}
-.hero p{max-width:650px;color:#ccc;margin-bottom:25px}
-.btn{display:inline-block;background:#e5bd65;color:#071426;padding:12px 25px;border-radius:5px;text-decoration:none;font-weight:bold}
-.btn:hover{background:#fff}
-.about p{max-width:750px;margin:auto;color:#ccc}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:650px;color:var(--text);margin-bottom:25px}
+.btn{display:inline-block;background:var(--gold);color:var(--bg);padding:12px 25px;border-radius:5px;text-decoration:none;font-weight:bold;transition:.3s}
+.btn:hover{background:#fff;color:var(--bg)}
+.about p{max-width:750px;margin:auto;color:var(--text)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px}
-.card{background:#102743;padding:28px 20px;border:1px solid #294461;border-radius:10px;transition:.3s}
-.card:hover{transform:translateY(-7px);border-color:#e5bd65}
-.card h3{color:#e5bd65;margin-bottom:12px}
-.card p{color:#ccc;font-size:14px}
+.card{background:var(--card);padding:28px 20px;border:1px solid var(--border);border-radius:10px;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.card h3{color:var(--gold);margin-bottom:12px}
+.card p{color:var(--text);font-size:14px}
 .contact form{max-width:550px;margin:25px auto;display:grid;gap:14px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #294461;border-radius:5px;background:#102743;color:white;font-size:15px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:5px;background:var(--card);color:white;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 textarea{height:120px;resize:vertical}
 button{border:0;cursor:pointer;font-size:16px}
-footer{background:#0b1d34;padding:22px;text-align:center;color:#ccc}
-footer span{color:#e5bd65}
+.form-status{font-size:14px;color:var(--text);min-height:22px}
+footer{background:var(--bg-dark);padding:22px;text-align:center;color:var(--text);border-top:1px solid var(--border)}
+footer span{color:var(--gold)}
 @media(max-width:650px){
 header{flex-direction:column;gap:12px}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 nav a{margin:0;font-size:13px}
 .hero h1{font-size:34px}
-section{padding:55px 6%}
+section{padding:55px 6%;scroll-margin-top:120px}
 }
 </style>
 </head>
@@ -141,7 +152,8 @@ section{padding:55px 6%}
 <option>Other</option>
 </select>
 <textarea id="message" placeholder="Tell us about your project..." required></textarea>
-<button type="submit" class="btn">Send on WhatsApp</button>
+<button type="submit" class="btn">Send Enquiry</button>
+<p class="form-status" id="formStatus"></p>
 </form>
 </section>
 
@@ -154,20 +166,57 @@ section{padding:55px 6%}
 document.getElementById("contactForm").addEventListener("submit",function(e){
 e.preventDefault();
 
-const businessNumber="9421209577";
+const businessNumber="919421209577";
+const emailAccessKey="2320856b-5049-4582-a514-a16936154880";
 
-const name=document.getElementById("name").value;
-const mobile=document.getElementById("mobile").value;
+const form=document.getElementById("contactForm");
+const status=document.getElementById("formStatus");
+
+const name=document.getElementById("name").value.trim();
+const mobile=document.getElementById("mobile").value.trim();
 const type=document.getElementById("type").value;
-const message=document.getElementById("message").value;
+const message=document.getElementById("message").value.trim();
 
-const text="New Website Enquiry%0A"+
-"Name: "+encodeURIComponent(name)+"%0A"+
-"Mobile: "+encodeURIComponent(mobile)+"%0A"+
-"Website Type: "+encodeURIComponent(type)+"%0A"+
-"Message: "+encodeURIComponent(message);
+const text=
+"Hello AN Digital Studio Team 👋\n\n"+
+"I would like to enquire about a website for my business.\n\n"+
+"━━━━━━━━━━━━━━\n"+
+"📋 *ENQUIRY DETAILS*\n"+
+"━━━━━━━━━━━━━━\n"+
+"👤 *Name:* "+name+"\n"+
+"📱 *Mobile:* "+mobile+"\n"+
+"🌐 *Website Type:* "+type+"\n"+
+"📝 *Requirement:* "+message+"\n\n"+
+"━━━━━━━━━━━━━━\n"+
+"Please contact me with more details and pricing.\n\n"+
+"Thank you 🙏";
 
-window.open("https://wa.me/"+businessNumber+"?text="+text,"_blank");
+const waLink="https://wa.me/"+businessNumber+"?text="+encodeURIComponent(text);
+
+/* 1) Email पाठवतो */
+fetch("https://api.web3forms.com/submit",{
+method:"POST",
+headers:{"Content-Type":"application/json","Accept":"application/json"},
+body:JSON.stringify({
+access_key:emailAccessKey,
+subject:"New Website Enquiry - AN Digital Studio",
+from_name:"AN Digital Studio Website",
+Name:name,
+Mobile:mobile,
+Website_Type:type,
+Requirement:message
+})
+})
+.catch(function(err){console.log("Email error:",err);});
+
+/* 2) WhatsApp उघडतो */
+const win=window.open(waLink,"_blank");
+if(!win){
+window.location.href=waLink;
+}
+
+status.textContent="✅ Enquiry sent. We will contact you soon!";
+form.reset();
 });
 </script>
 
